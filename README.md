@@ -5,6 +5,7 @@
 A reusable interface layout and spacing Agent Skill for designing or redesigning web pages, apps, admin dashboards, landing pages, forms, and cards. Trigger it for grids, gutters, margins, breakpoints, 4/8px spacing tokens, density, and whitespace hierarchy.
 
 - GitHub：[slh1464269762-collab/interface-layout-design](https://github.com/slh1464269762-collab/interface-layout-design)
+- skills.sh 目录页：[interface-layout-design](https://skills.sh/slh1464269762-collab/interface-layout-design/interface-layout-design)
 - License：[MIT](LICENSE)
 
 ## 一键安装（npx skills）
