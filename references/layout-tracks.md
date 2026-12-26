@@ -98,7 +98,7 @@
 
 ### 2.4 表格和卡片的默认值
 
-- 表头 48、行高 56（紧凑模式 40/48），单元格水平 16、垂直 12（或紧凑 8）。
+- 表头 48、行高 56（紧凑 48），单元格水平 16、垂直 12（或紧凑 8）；行高是尺寸值，不占 spacing 白名单。
 - `toolbar→table = 16`，`table→pagination = 16`，卡片内部 `标题→值 = 8`，`筛选组→KPI 组 = 24`，`大区块 = 48`。
 - KPI 卡片 `padding 24`、卡片间 `gutter 16`；表格外层如做卡，`padding 16/24` 保持一致，不要让格子与列对齐打架。
 
@@ -123,7 +123,7 @@
 
 ### 3.2 间距刻度用法
 
-Carbon tokens：`2,4,8,12,16,24,32,40,48,64,80,96,160`。核心产品 UI 用 2–64；80/96/160 在本 Skill 里只做营销/编辑式页面。`$spacing-01(2)` 是 micro 细节值，不拿来当默认 stack gap。Stack 组件用 token 控制 gap；优先让父级管理 gap，而非给子项各自加 margin。
+Carbon 原表的 tokens 是 `2,4,8,12,16,24,32,40,48,64,80,96,160`；本 Skill 只收其中 `4,8,12,16,24,32,48,64`（2 只留 optical）。原表的 20/40/56/80/96/160 不再作为统一 spacing 使用。Stack 组件用 token 控制 gap；优先让父级管理 gap，而非给子项各自加 margin。
 
 ## 4. Atlassian 轨道
 
@@ -145,7 +145,7 @@ Carbon tokens：`2,4,8,12,16,24,32,40,48,64,80,96,160`。核心产品 UI 用 2�
 ### 4.2 常见计算
 
 - **1296 fixed-wide @ 1440**：左右 margin 32 → grid 内 1232；12 列 gutter 16 → 列宽 88；3 张卡各 span 4、卡间 16 → 每张 400。
-- **864 fixed-narrow**：左右 margin 32 → 内 800；12 列 gutter 16 → 列宽 52；正文 span 8 → 528px，适合 40–60 字符的阅读行；标题/图可 span 10 → 664px。
+- **864 fixed-narrow**：左右 margin 32 → 内 800；12 列 gutter 16 → 列宽 52；正文 span 8 → 528px，适合英文 40–60 characters/line（M3）或中文 28–38 字/行（**经验值**）；标题/图可 span 10 → 664px。
 - mobile 320–479 只有 **2 columns**（不是通用 Web 配方的 4），如果要走 Atlassian 轨道，照它的表走，不要混合。
 
 ### 4.3 间距使用
@@ -175,7 +175,7 @@ space.0–100（0–8）给 icon-text、badge/icon button/table cell padding、i
 - 栅格例子：compact 4 列、foldable 8 列。当前 M3 以 adaptive grid / rulers / pane 为核心，**没有「所有项目固定 12 列」**的原文；列数由内容和 pane 决定。
 - 跨断点要问：reveal、divide、resize、reposition、swap。比如 compact 的列表/详情拆成两 pane、把 actions 从底部换到 side、在 extra-large 才显露 side sheet。
 - 组件密度是 opt-in；高度/padding 可每档减 4dp，但**可点目标至少 48×48dp**。文字放大到 200% 时默认保留 spacing。
-- 正文目标 40–60 字符/行；宽屏需要调 margin/type 控制行宽，不要无限铺开。
+- 正文：英文 40–60 characters/line（M3）；中文 28–38 字/行（**经验值，非 M3 原文**）。宽屏需要调 margin/type 控制行宽，不要无限铺开。
 
 ## 7. 选择时的两个硬约束
 

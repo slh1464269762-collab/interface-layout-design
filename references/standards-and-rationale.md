@@ -77,7 +77,7 @@ HIG 给的是关系原则而非数字：相关项成组，控件与内容区分�
 | Large | 1200–1599 | 桌面 |
 | Extra-large | ≥1600 | 桌面、超宽屏 |
 
-高度维度在 Android 上也有 compact / medium / expanded，但因为内容常纵向滚动，通常不如宽度常用。M3 用 reveal、divide、resize、reposition、swap 描述跨断点变化；并提醒大屏要调 margin / type 让文字保持 **40–60 字符/行**。
+高度维度在 Android 上也有 compact / medium / expanded，但因为内容常纵向滚动，通常不如宽度常用。M3 用 reveal、divide、resize、reposition、swap 描述跨断点变化；并提醒大屏要调 margin / type 让**英文**正文保持 **40–60 characters/line**。本 Skill 另给经验口径：**中文 28–38 字/行**（不是 M3 或任何原规范原文）。
 
 ### 2.4 间距规则与适用场景
 
@@ -130,7 +130,7 @@ HIG 给的是关系原则而非数字：相关项成组，控件与内容区分�
 - Spacing scale：`2, 4, 8, 12, 16, 24, 32, 40, 48, 64, 80, 96, 160 px`，对应 `$spacing-01` … `$spacing-13`（rem 为 0.125 … 10）。它服务于 2x Grid 和 type scale；先 2/4/8，再扩到大值。
 - 2x Grid 的**mini unit = 8px**；columns / rows / boxes / margins / padding 都是它的倍数；padding 在标准断点固定 **16px**。间距 token 用于组件内，也用于组件间/布局。
 - 页面明确说 token 本身不随屏幕变，但在 breakpoint 处**允许跳一个或多个 spacing step**（如 1440 用 `$spacing-05`，768 用 `$spacing-03`）。
-- **注意口径差**：用户给出的概述是「2–64px 组件间距」，而 2026 页面的完整 scale 已延到 160px；本 Skill 把 2–64 视为产品 UI 核心，80/96/160 只给页面级/营销。
+- **注意口径差**：用户给出的概述是「2–64px 组件间距」，而 2026 页面的完整 scale 已延到 160px；本 Skill 的最终统一白名单只收 `4/8/12/16/24/32/48/64`（外加 0 与 optical 2/6/10），原表的 20/40/56/80/96/160 均不采用。
 
 ### 4.2 2x Grid：列、槽、边距
 
@@ -229,25 +229,25 @@ HIG 给的是关系原则而非数字：相关项成组，控件与内容区分�
 | 冲突 | 裁决 | 理由 |
 |---|---|---|
 | Fluent 4px vs M3/Atlassian/Ant 8px | **4 是统一 base，8 是主节奏**；4 用于 tight components，8/16/24 组合成主要布局 | Fluent 的 4px ramp 最细；其余多数归到 8 的倍数；4 保留半档可读性，又不会碎成 2px 拼图 |
-| 各刻度表的起止不同（M3 0–72、Fluent 0–56、Carbon 到 160） | 取**并集后收敛为 17 个 token**（见下）；2/6/10 仅 optical；80+ 仅页面级 | 用统一白名单覆盖移动→后台→落地页；去掉 Fluent 28/36/52，按角色取邻近档 |
+| 各刻度表的起止不同（M3 0–72、Fluent 0–56、Carbon 到 160） | 二次收敛为 **8 个核心值 4/8/12/16/24/32/48/64**；2/6/10 仅 optical；20/40/56/80/96/160 删除 | 规范并集太大，会留下 18 个值、失去节奏；删掉后按角色取邻近档，落地页最大也用到 64 |
 | 12 / 16 / 24 列 | 按轨道选择：**通用 Web 12、Ant 24、Carbon 16、Atlassian 12**；一个产品只选一个 | 列数跟产品结构和品牌栈走；混用会让跨组件对齐失效 |
 | 六套互不相同的断点 | 按轨道使用：**iOS size class / M3 / Fluent / Ant / 各原系统**；一个产品只用一个家族 | 断点是实现契约，不能在同一响应式系统里拼多套 |
 | 页边距：12? 16? 20? 24? 32? | Web 配方：**手机 16、平板 24、桌面 32**；M3：16/24/24...；HIG：16pt compact、20pt regular；Carbon 用自身表 | 小屏先保内容空间，大屏增加 perimeter negative space；平台原生数字优先 |
 | 「所有留白都统一成一样大」 | 使用 4→8→12→16→24→32→48→64 的亲疏梯子；同级相等、不同级不等 | 五套规范均强调 proximity / grouping / hierarchy；留白本身要编码关系 |
 | 密度怎么统一 | 默认 standard；compact 只给数据工具局部且可回退；触点数不得小于 44pt/48dp | M3 的 density 是 opt-in；Fluent 原文列 44/48 目标；不能以紧凑之名牺牲可访问性 |
-| 宽屏都要「铺满」吗 | 后台内容 **1168**；通用宽内容 **1296 含边距**；长文 **864 含边距**；正文 40–60 字符 | 防止行长失控，同时保留 dashboard 需要的全宽；自动居中不是 token |
+| 宽屏都要「铺满」吗 | 后台内容 **1168**；通用宽内容 **1296 含边距**；长文 **864 含边距**；正文英文 40–60 字符/行（M3），中文 28–38 字/行（经验值） | 防止行长失控，同时保留 dashboard 需要的全宽；自动居中不是 token |
 | Apple 没有 numeric spacing scale | 不编造 Apple 刻度表；使用统一 token 在 iOS 映射成 pt，并遵守 16/20pt margin、safe area、Dynamic Type | 区分「来自 HIG 的布局规则」与「本 Skill 的跨平台数值裁决」 |
 | Carbon small margin=0 | 按 Carbon grid 的 column 16 padding 理解内容内缩；通用轨道仍用 16 页边距 | 不能把不同网格的 0 margin 当作「可以贴边」 |
 
 ### 裁决后的统一 token 表
 
-`0, 2, 4, 6, 8, 10, 12, 16, 20, 24, 32, 40, 48, 56, 64, 80, 96, 160`（px；原生用 pt/dp）。完整用途、来源映射、CSS 与使用规则见 [Spacing tokens](spacing-tokens.md)。
+**核心白名单：`4, 8, 12, 16, 24, 32, 48, 64`**（另 `0` 表示无留白；px；原生用 pt/dp）。**光学例外只有 `2, 6, 10`**，只用于图标/文字重心微调，不作组件或区块间距。20/40/56/80/96/160 已删除。完整用途、来源映射、Tailwind、CSS 与使用规则见 [Spacing tokens](spacing-tokens.md)。
 
 ## 8. 数值置信度与版本差
 
 - **高置信**：各规范页面表格中的数字（M3 16/24、48dp 目标；Carbon spacing & grid 表；Atlassian 全表 & grid 表；Fluent 断点与 4px base；Ant 24 列/1440/1168；Apple Q&A 的 16/20pt）。这些直接来自官方页面。
 - **需注意的口径**：
-  1. 用户 brief 写 Carbon 2–64，但 2026-09-30 官方页已经列到 160；本 Skill 将 >64 限制到 landing/marketing。
+  1. 用户 brief 写 Carbon 2–64，但 2026-09-30 官方页已经列到 160；本 Skill 最终把这些大值也移出统一表（最大 64）。
   2. M3 当前 guides 以 pane、ruler、adaptive grid 为主，**不是一套断点固定列数表**；4 列 compact / 8 列 foldable 是页面示例。不要声称「M3 强制 12 列」。
   3. Fluent 只给了断点范围和 ramp，**没给每档固定列数、gutter、或 margin**；本 Skill 的 Web 断点下表是借用 M3 边距、Atlassian 列/槽与最大宽做成的经验配方，已明确标注。
   4. Ant spec 的 1440 是画板示例，1168 是内容宽度，**不是一套固定 margin 值**；不能把它和 1440−1168=272 直接写成「Ant margin 136」。
