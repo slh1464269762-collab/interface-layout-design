@@ -70,7 +70,7 @@
 
 - [首页 index.astro @ 58f6dbf](https://github.com/slh1464269762-collab/daomengsite/blob/58f6dbf/src/pages/index.astro#L19-L20)：Hero padding/gap、section padding、卡片网格、话题区。
 - [PostCard.astro](https://github.com/slh1464269762-collab/daomengsite/blob/58f6dbf/src/components/PostCard.astro#L20-L51)：精选卡 gap、普通卡顶部留白、actions 上边距。
-- [global.css](https://github.com/slh1464269762-collab/daomengsite/blob/58f6dbf/src/styles/global.css#L82-L84)：`.site-container` 与 `.button-primary`。
+- [global.css](https://github.com/slh1464269762-collab/daomengsite/blob/58f6dbf/src/styles/global.css#L82-L84)：`.site-container`；[`.button-primary`](https://github.com/slh1464269762-collab/daomengsite/blob/58f6dbf/src/styles/global.css#L163-L164)。
 - [Header.astro](https://github.com/slh1464269762-collab/daomengsite/blob/58f6dbf/src/components/Header.astro#L12) / [Footer.astro](https://github.com/slh1464269762-collab/daomengsite/blob/58f6dbf/src/components/Footer.astro#L8-L32)。
 - 前后完整 diff：[bbf464c...58f6dbf](https://github.com/slh1464269762-collab/daomengsite/compare/bbf464c...58f6dbf)
 
