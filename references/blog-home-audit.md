@@ -13,7 +13,7 @@
 1. 用现有源码的 `main`（`bbf464c`）和改后提交（`58f6dbf`）在本地 `npm run build`、`npm run preview`。
 2. 用本机 Chrome 无头模式访问 1440×900 与 390×844 视口，`prefers-reduced-motion: reduce`，滚动触发全部内容后截完整页。
 3. 从 `getComputedStyle` 读取 padding / gap / margin / 元素边界，同时扫描首页涉及的 5 个源码文件里的 Tailwind spacing 类：`index.astro`、`PostCard.astro`、`Header.astro`、`Footer.astro`、`TagPill.astro`。
-4. 把值按 [Spacing tokens](spacing-tokens.md) 的八档白名单归类；共享的 `.site-container` 与 `.button-primary` padding 在 `global.css` 中核对。
+4. 把值按 [Spacing tokens](spacing-tokens.md) 的常规八档白名单归类（80/96 现为 page-level hero 专用，本案未采用）；共享的 `.site-container` 与 `.button-primary` padding 在 `global.css` 中核对。
 
 ## 2. 改前量到了什么
 
@@ -45,6 +45,8 @@
 ## 3. 实际怎么改
 
 只取核心 8 档（4/8/12/16/24/32/48/64）。20、40、56、80、96、112、128 全部离开首页 spacing。
+
+**边界说明**：Skill 现在已把 80/96 恢复为仅页面级 hero 可用的垂直档位。这篇博客的 hero 改后仍选择 64/64，是**刻意采用的更紧凑版本**，不是 64 上限；若想让首屏更舒展，可把 `.home-hero .site-container` 改为 `sm:pt-20 sm:pb-20` 或 `sm:py-24`（仅此一处），其余 section 不动。不要把 80/96 加回普通 section。
 
 | 位置 | 改前 | 改后（token） |
 |---|---|---|

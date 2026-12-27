@@ -168,4 +168,4 @@ KPI 卡片 ×4（4×span 6，卡片 gap 16）  每张 padding 24
 | B 后台列表 | Ant **24-column**，gutter 16，max 1168 | 主区 **16**；页顶 24 | **48** | KPI 卡 **16** / padding **24** |
 | C 博客首页 | 真实案例：见 [审计](blog-home-audit.md) | 改后 32 / 24 / 16 | 改后 64 / 48 | 改后 gap 24 / padding 32 |
 
-三例里的 **margin、gap、padding 全部可追到 `spacing-tokens.md` 的八档白名单**；未在原文出现的布局选择都标了「经」。未知的数值（字体大小、颜色、圆角等）不属于本 Skill，不要借此顺手发明。
+三例里的 **margin、gap、padding 全部可追到 `spacing-tokens.md` 的常规八档（或页面级 hero 的 80/96）**；未在原文出现的布局选择都标了「经」。未知的数值（字体大小、颜色、圆角等）不属于本 Skill，不要借此顺手发明。

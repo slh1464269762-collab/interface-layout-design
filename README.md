@@ -1,6 +1,6 @@
 # interface-layout-design
 
-可复用的「界面布局与间距设计」Agent Skill。把 Apple HIG、Material 3、Fluent 2、Carbon、Atlassian Design 与 Ant Design 的布局规则收敛成一套可执行决策：先选轨道，再定栅格、最大宽度、区块、组件与内边距，最后只用八档核心 spacing。
+可复用的「界面布局与间距设计」Agent Skill。把 Apple HIG、Material 3、Fluent 2、Carbon、Atlassian Design 与 Ant Design 的布局规则收敛成一套可执行决策：先选轨道，再定栅格、最大宽度、区块、组件与内边距，常规只用八档核心 spacing；页面级 hero 额外可用 80/96。
 
 A reusable UI layout & spacing Agent Skill for web pages, apps, admin dashboards, landing pages, forms, and cards. Trigger it for grids, gutters, margins, breakpoints, 4/8px spacing tokens, density, or whitespace hierarchy.
 
@@ -58,11 +58,11 @@ npx skills add slh1464269762-collab/interface-layout-design --list
 
 | 文件 | 用途 |
 |---|---|
-| [SKILL.md](SKILL.md) | **8.7KB 主文件**：只留轨道选择、决策流程、八档 token + Tailwind、自检；示例与测试不再重复 |
+| [SKILL.md](SKILL.md) | **9.6KB 主文件**：只留轨道选择、决策流程、常规八档 + hero-only 80/96 + Tailwind、自检；示例与测试不再重复 |
 | [LICENSE](LICENSE) | MIT 许可证 |
 | [references/standards-and-rationale.md](references/standards-and-rationale.md) | 六套规范摘要、官方来源、冲突裁决、版本差 |
 | [references/layout-tracks.md](references/layout-tracks.md) | HIG / M3 / Fluent / Ant / Carbon / Atlassian 完整轨道与断点表 |
-| [references/spacing-tokens.md](references/spacing-tokens.md) | 八档白名单、Tailwind 类名、CSS、原生映射、密度 |
+| [references/spacing-tokens.md](references/spacing-tokens.md) | 常规八档 + hero-only 80/96 白名单、Tailwind 类名、CSS、原生映射、密度 |
 | [references/whitespace-and-antipatterns.md](references/whitespace-and-antipatterns.md) | 层级梯子、标题与卡片细则、常见错误 |
 | [references/examples.md](references/examples.md) | 移动设置页、Ant 后台列表页、真实博客首页入口 |
 | [references/blog-home-audit.md](references/blog-home-audit.md) | **真实案例**：daomengsite 的改前/改后、计算、验证 |
@@ -72,10 +72,10 @@ npx skills add slh1464269762-collab/interface-layout-design --list
 
 ## 本轮更新
 
-- **真瘦身**：主文件从约 26KB 降到 **8.7KB**；示例、测试、细则全部下沉到 references，主文件只留链接。
+- **真瘦身**：主文件从约 26KB 降到 **9.6KB**（仍低于 10KB 上限）；示例、测试、细则全部下沉到 references，主文件只留链接。
 - **去重**：示例只在 `references/examples.md`（C 指向真实审计），测试只在 `references/test-suite.md`，`SKILL.md` 不再复制一份。
 - **新测试**：数据看板（Ant 24-col）、电商详情页（Fluent Web）、iPad 表单向导（HIG），不再复用示例原题。
-- **间距收狠**：核心只留 **4/8/12/16/24/32/48/64**；20/40/56/80/96/160 删除（不是隐藏档）；2/6/10 仅限图标 optical 例外；给出 Tailwind `gap-2` / `p-6` 对照。
+- **间距收狠**：常规只留 **4/8/12/16/24/32/48/64**；**80/96 只给页面级 hero 的桌面垂直留白**（全页唯一，不用于卡片/普通 section）；20/40/56/160 删除；2/6/10 仅限图标 optical 例外；给出 Tailwind `gap-2` / `p-6` 对照。
 - **中文行宽**：英文 40–60 characters/line（M3）；中文 28–38 字/行（**经验值，不是规范原文**）。
 - **真实案例 + 对比图 + 博客稿**：见上；GitHub topics 为 `agent-skills`、`claude-skills`、`design-system`、`layout` 等，homepage 指向 skills.sh 目录页。
 
@@ -93,7 +93,7 @@ npx skills add slh1464269762-collab/interface-layout-design --list
 
 - 数值来自规范正文时，标记「原」；由原文计算时标记「精」；统一裁决和默认配方标记「经」或「经验」。
 - **Apple HIG 没有全局 spacing 刻度或固定列数**。16/20pt 页边距来自 Apple 官方开发者问答；4/8/12/16/24/32/48/64 是 Skill 的跨平台裁决。
-- **原始规范里有更大的值**：Carbon 到 160、Fluent 到 56、Atlassian 到 80、M3 到 72；本 Skill 的统一白名单只保留八档（外加 0 与 optical 2/6/10）。来源列表说原值，不等于允许用。
+- **原始规范里有更大的值**：Carbon 到 160、Fluent 到 56、Atlassian 到 80、M3 到 72；本 Skill 的常规白名单只保留八档（外加 0 与 optical 2/6/10），**80/96 仅作为页面级 hero 的垂直例外**，160 删除。来源列表说原值，不等于允许用。
 - **M3 当前 layout guidance 不是固定 12-column 表**；4 列 compact / 8 列 foldable 是示例。
 - **Fluent 只给 4px 基数和断点范围**；Web 轨道每档列数、gutter、margin 是经验默认配方。
 - **中文 28–38 字/行**是为中文排版给出的经验口径，不冒充 M3 或其他规范。
